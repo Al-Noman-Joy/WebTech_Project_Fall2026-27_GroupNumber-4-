@@ -160,13 +160,3 @@ function validUser()
 
     return valid;
 }
-
-function save_user()
-{
-    let message = document.getElementById("Message");
-
-    message.style.color = "green";
-    message.innerHTML = "Registration Successful";
-
-    document.querySelector("form").reset();
-}

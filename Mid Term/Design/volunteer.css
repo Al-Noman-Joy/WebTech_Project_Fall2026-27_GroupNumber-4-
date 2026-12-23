@@ -3,36 +3,32 @@
     box-sizing: border-box;
 }
 
-/* Body */
 body{
     font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
     font-size: 16px;
     color: #222222;
-    background-color: #f4f4f8;
+    background-color: #b3b3db;
     max-width: 720px;
     margin: 0 auto;
     padding: 30px 20px;
 }
 
-/* Paragraph */
 p{
     color: #c0392b;
     text-align: center;
 }
 
-/* Header */
 .header{
     text-align: center;
     color: white;
     padding: 12px;
     margin: 10px;
-    background-color: #3d405b;
+    background-color: #4655df;
     border-radius: 8px;
 }
 
-/* Footer */
 .footer{
-    background-color: #2b2d42;
+    background-color: #0f343d;
     color: white;
     text-align: center;
     padding: 15px;
@@ -41,18 +37,16 @@ p{
     clear: both;
 }
 
-/* Fieldset */
 fieldset{
-    background-color: #eeeef4;
+    background-color: #8eadc8;
     border: 1px solid #c5c6d6;
     border-radius: 8px;
     padding: 20px;
     margin-bottom: 20px;
 }
 
-/* Legend */
 legend{
-    background-color: #3d405b;
+    background-color: #2b7e58;
     color: white;
     border: 1px solid #2b2d42;
     border-radius: 8px;
@@ -61,13 +55,11 @@ legend{
     font-weight: bold;
 }
 
-/* Table */
 table{
     width: 100%;
     border-collapse: collapse;
 }
 
-/* Table Data */
 td{
     padding: 8px 6px;
     vertical-align: top;
@@ -88,19 +80,18 @@ textarea{
     background-color: white;
 }
 
-/* Textarea */
+
 textarea{
     height: 110px;
 }
 
-/* Radio Buttons and Checkboxes */
+
 input[type="radio"],
 input[type="checkbox"]{
     margin: 10px 4px 0 10px;
     accent-color: #3d405b;
 }
 
-/* Submit and Reset Buttons */
 input[type="submit"],
 input[type="reset"]{
     padding: 10px 20px;
@@ -113,40 +104,27 @@ input[type="reset"]{
     margin-bottom: 20px;
     width: 48%;
     color: white;
-    background-color: #3d405b;
+    background-color: #1625ac;
+}
+#register{
+    padding: 10px 20px;
+    font-size: 16px;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    width: 48%;
+    color: white;
+    background-color: #1625ac;
 }
 
-/* Button Hover */
-input[type="submit"]:hover,
-input[type="reset"]:hover{
+#register:hover{
     background-color: #2b2d42;
 }
 
-/* Mobile Responsive */
-@media (max-width: 480px){
-
-    body{
-        padding: 15px 10px;
-    }
-
-    fieldset{
-        padding: 10px;
-    }
-
-    table,
-    tbody,
-    tr,
-    td{
-        display: block;
-        width: 100%;
-    }
-
-    td{
-        padding: 6px 3px;
-    }
-
-    input[type="submit"],
-    input[type="reset"]{
-        width: 100%;
-    }
+input[type="submit"]:hover,
+input[type="reset"]:hover{
+    background-color: #2b2d42;
 }
