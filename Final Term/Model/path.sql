@@ -1,3 +1,5 @@
+-- Import this file once in phpMyAdmin to create the FoodLoop database.
+-- This script creates missing tables. It never drops existing records.
 CREATE DATABASE IF NOT EXISTS foodloop CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE foodloop;
 
@@ -102,11 +104,4 @@ CREATE TABLE IF NOT EXISTS remember_tokens (
     user_id INT UNSIGNED NOT NULL,
     expires_at DATETIME NOT NULL,
     CONSTRAINT fk_token_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
-) ENGINE=InnoDB;
-
-CREATE TABLE IF NOT EXISTS login_attempts (
-    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    attempt_key CHAR(64) NOT NULL,
-    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    INDEX (attempt_key,created_at)
 ) ENGINE=InnoDB;

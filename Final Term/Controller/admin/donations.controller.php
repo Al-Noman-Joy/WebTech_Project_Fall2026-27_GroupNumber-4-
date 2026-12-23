@@ -1,6 +1,8 @@
 <?php
 $role = "admin";
-require_once __DIR__ . "/../../common.php";
+require_once __DIR__ . "/../auth.php";
+require_once __DIR__ . "/../../Model/options.php";
+require_once __DIR__ . "/../donations.php";
 
 // Validate Search Filters
 function validateSearch($Search)

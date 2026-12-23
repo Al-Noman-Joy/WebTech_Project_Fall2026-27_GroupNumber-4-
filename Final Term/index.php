@@ -1,7 +1,7 @@
 <?php
 $page = "home";
 $role = "";
-require_once __DIR__ . "/common.php";
+require_once __DIR__ . "/Controller/auth.php";
 $summary = $setup ? null : $db->impact();
 ?>
 <!doctype html>

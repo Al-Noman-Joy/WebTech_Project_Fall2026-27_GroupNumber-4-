@@ -1,6 +1,6 @@
 <?php
 $role = "admin";
-require_once __DIR__ . "/../../common.php";
+require_once __DIR__ . "/../auth.php";
 
 // Validate Username or Email
 function validateLoginName($Username)
@@ -55,13 +55,8 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST") {
 	$PasswordError = validatePassword($Password);
 
 	if ($UsernameError === "" && $PasswordError === "") {
-		// Check Recent Login Attempts
-		$Key = hash("sha256", $_SERVER["REMOTE_ADDR"] . ":" . strtolower($Username));
-
 		if ($setup) {
 			$Message = "The first administrator must register before login is available.";
-		} elseif ($db->attempts($Key) >= 6) {
-			$Message = "Too many attempts. Please try again in 10 minutes.";
 		} else {
 			// Find the Admin Account
 			$Admin = $db->findAccount($Username);
@@ -72,7 +67,6 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST") {
 				$Admin["role"] !== $role ||
 				!password_verify($Password, $Admin["password"])
 			) {
-				$db->recordAttempt($Key, false);
 				$Message = "Check your username or email, password and selected role.";
 			} elseif ($Admin["status"] === "pending") {
 				$Message = "Waiting for admin approval.";
@@ -80,7 +74,6 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST") {
 				$Message = "Your account is " . $Admin["status"] . ". Please contact the administrator.";
 			} else {
 				// Start the Admin Session
-				$db->recordAttempt($Key, true);
 				session_regenerate_id(true);
 				$_SESSION = [];
 				$_SESSION["uid"] = $Admin["id"];

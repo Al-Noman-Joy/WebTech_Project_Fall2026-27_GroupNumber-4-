@@ -153,22 +153,6 @@ class Database
             address, gender, extra, session_version FROM users WHERE id=?", 'i', [$id]);
     }
 
-    public function updateProfile($id, $data)
-    {
-        $this->run("UPDATE users SET name=?, phone=?, area=?, address=?, gender=?, extra=? WHERE id=?",
-            'ssssssi', [$data['name'], $data['phone'], $data['area'], $data['address'],
-                $data['gender'], $data['extra'], $id]);
-        $this->logEvent($id, 'profile_updated');
-    }
-
-    public function changePassword($id, $password)
-    {
-        $this->run("UPDATE users SET password=?, session_version=session_version+1 WHERE id=?",
-            'si', [password_hash($password, PASSWORD_DEFAULT), $id]);
-        $this->run("DELETE FROM remember_tokens WHERE user_id=?", 'i', [$id]);
-        $this->logEvent($id, 'password_changed');
-    }
-
     public function members($adminId)
     {
         return $this->rows("SELECT u.id, u.name, r.display_name AS role, u.username, u.area,
@@ -189,20 +173,6 @@ class Database
         }
         $this->run("DELETE FROM remember_tokens WHERE user_id=?", 'i', [$id]);
         $this->logEvent($adminId, 'account_' . $new, null, $id);
-    }
-
-    public function attempts($key)
-    {
-        $this->run("DELETE FROM login_attempts WHERE created_at < NOW() - INTERVAL 10 MINUTE");
-        return $this->one("SELECT COUNT(*) AS total FROM login_attempts WHERE attempt_key=?",
-            's', [$key])['total'];
-    }
-
-    public function recordAttempt($key, $success)
-    {
-        $sql = $success ? "DELETE FROM login_attempts WHERE attempt_key=?"
-                        : "INSERT INTO login_attempts (attempt_key) VALUES (?)";
-        $this->run($sql, 's', [$key]);
     }
 
     public function remember($userId, $token)

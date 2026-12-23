@@ -1,6 +1,6 @@
 <?php
 $role = "admin";
-require_once __DIR__ . "/../../common.php";
+require_once __DIR__ . "/../auth.php";
 
 // Validate Full Name
 function validateName($Name)

@@ -1,6 +1,8 @@
 <?php
 $role = "admin";
-require_once __DIR__ . "/../../common.php";
+require_once __DIR__ . "/../auth.php";
+require_once __DIR__ . "/../../Model/options.php";
+require_once __DIR__ . "/../donations.php";
 
 // Logout
 if (isPost() && $action === "logout") {
@@ -15,83 +17,13 @@ if (!in_array($Tab, ["", "profile", "reports"], true)) {
 	stopRequest(404, "Choose a valid dashboard section.");
 }
 
-if ($Tab === "profile") {
-	$page = "profile";
-
-	// Initialize the Profile
-	$data = $user;
-	$errors = [];
-
-	if (($_SERVER["REQUEST_METHOD"] ?? "") === "POST") {
-		if ($action === "profile") {
-			// Collect Personal Details
-			$data["name"] = input($_POST, "name");
-			$data["phone"] = input($_POST, "phone");
-
-			// Validate Full Name and Mobile Number
-			if (!preg_match("/^(?=.{3,70}$)[\p{L}][\p{L}\p{M} .'-]*$/uD", $data["name"])) {
-				$errors["name"] = "Use 3–70 characters. Start with a letter.";
-			}
-
-			if (!preg_match('/^(?:\+?88)?01[3-9]\d{8}$/D', $data["phone"])) {
-				$errors["phone"] = "Enter a valid Bangladesh mobile number.";
-			}
-
-			// Update Profile
-			if (!$errors) {
-				$db->updateProfile($user["id"], $data);
-				redirect(rolePath($role, "profile"), "Your profile has been updated.");
-			}
-		} elseif ($action === "password") {
-			// Collect Password Data
-			$CurrentPassword = input($_POST, "current", false);
-			$Password = input($_POST, "password", false);
-			$ConfirmPassword = input($_POST, "confirm", false);
-
-			$Account = $db->findAccount($user["username"]);
-
-			// Verify the Old Password
-			if (
-				!$Account ||
-				$CurrentPassword === "" ||
-				strlen($CurrentPassword) > 72 ||
-				strpos($CurrentPassword, "\0") !== false ||
-				!password_verify($CurrentPassword, $Account["password"])
-			) {
-				$errors["current"] = "Your current password is incorrect.";
-			}
-
-			// Check the New Password and Confirmation
-			if (
-				strlen($Password) > 72 ||
-				!preg_match('/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z0-9\s])[^\x00\r\n]{8,}$/uD', $Password)
-			) {
-				$errors["password"] = "Use 8 or more characters with uppercase, lowercase, a number and a symbol.";
-			}
-
-			if ($Password !== $ConfirmPassword) {
-				$errors["confirm"] = "Passwords do not match.";
-			}
-
-			if (!array_filter($errors)) {
-				// Revoke earlier sign-ins when the password changes.
-				$db->transaction(function () use ($db, $user, $Password) {
-					$db->changePassword($user["id"], $Password);
-				});
-
-				closeSession($db);
-				redirect(loginPath($role), "Password updated. Please log in again.");
-			}
-		} else {
-			stopRequest(400, "Choose a valid profile action.");
-		}
-	}
-
-	return;
-}
-
 if (isPost()) {
 	stopRequest(405, "Use a dashboard form.");
+}
+
+if ($Tab === "profile") {
+	$page = "profile";
+	return;
 }
 
 if ($Tab === "reports") {
